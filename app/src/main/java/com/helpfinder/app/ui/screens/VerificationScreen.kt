@@ -32,7 +32,6 @@ fun VerificationScreen(
     val code = remember { mutableStateOf("") }
     val error = remember { mutableStateOf<String?>(null) }
 
-
     Column(
         modifier = Modifier
             .fillMaxSize()
