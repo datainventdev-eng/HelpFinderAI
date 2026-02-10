@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.helpfinder.app.ui.components.LogoBadge
 
@@ -42,7 +43,10 @@ fun SignUpScreen(
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        TextButton(onClick = onBack) { Text(text = "Back") }
+        TextButton(
+            modifier = Modifier.testTag("sign_up_back"),
+            onClick = onBack
+        ) { Text(text = "Back") }
         LogoBadge(title = "Create Account", subtitle = "Join HelpFinder today")
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -58,41 +62,53 @@ fun SignUpScreen(
             ) {
                 Text(text = "Full Name", style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sign_up_full_name"),
                     value = fullName.value,
                     onValueChange = { fullName.value = it },
                     label = { Text("John Doe") }
                 )
                 Text(text = "Email", style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sign_up_email"),
                     value = email.value,
                     onValueChange = { email.value = it },
                     label = { Text("your@email.com") }
                 )
                 Text(text = "Phone Number", style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sign_up_phone"),
                     value = phone.value,
                     onValueChange = { phone.value = it },
                     label = { Text("+1 (555) 123-4567") }
                 )
                 Text(text = "Password", style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sign_up_password"),
                     value = password.value,
                     onValueChange = { password.value = it },
                     label = { Text("••••••••") }
                 )
                 Text(text = "Confirm Password", style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sign_up_confirm_password"),
                     value = confirmPassword.value,
                     onValueChange = { confirmPassword.value = it },
                     label = { Text("••••••••") }
                 )
                 Button(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sign_up_create_account"),
                     onClick = onCreateAccount
                 ) {
                     Text(text = "Create Account")
