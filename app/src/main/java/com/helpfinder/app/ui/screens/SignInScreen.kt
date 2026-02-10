@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.helpfinder.app.ui.components.LogoBadge
 import com.helpfinder.app.ui.components.RowHint
@@ -56,14 +57,18 @@ fun SignInScreen(
             ) {
                 Text(text = "Email", style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sign_in_email"),
                     value = email.value,
                     onValueChange = { email.value = it },
                     label = { Text("your@email.com") }
                 )
                 Text(text = "Password", style = MaterialTheme.typography.bodyMedium)
                 OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sign_in_password"),
                     value = password.value,
                     onValueChange = { password.value = it },
                     label = { Text("••••••••") }
@@ -72,7 +77,9 @@ fun SignInScreen(
                     Text(text = "Forgot password?")
                 }
                 Button(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("sign_in_button"),
                     onClick = onSignIn
                 ) {
                     Text(text = "Sign In")
